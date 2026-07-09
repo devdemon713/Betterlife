@@ -1,0 +1,14 @@
+# .gitignore for backend-spring-1
+
+# Maven build output
+target/
+
+# IntelliJ / IDE
+.idea/
+*.iml
+
+# Secrets (do NOT commit credentials)
+src/main/resources/application.properties
+*.jks
+*.p12
+*.keystore
