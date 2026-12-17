@@ -4,6 +4,7 @@ import com.hms.dto.request.CreatePatientRequest;
 import com.hms.dto.response.MessageResponse;
 import com.hms.dto.response.PatientDto;
 import com.hms.service.PatientService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -24,7 +25,7 @@ public class PatientController {
 
     @PostMapping
     @PreAuthorize("hasRole('admin')")
-    public ResponseEntity<Map<String, Object>> createPatient(@RequestBody CreatePatientRequest req) {
+    public ResponseEntity<Map<String, Object>> createPatient(@Valid @RequestBody CreatePatientRequest req) {
         PatientDto patient = patientService.createPatient(req);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(Map.of("message", "Patient created successfully", "patient", patient));

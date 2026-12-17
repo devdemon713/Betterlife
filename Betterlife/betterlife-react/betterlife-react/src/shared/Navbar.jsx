@@ -20,7 +20,8 @@ export default function Navbar() {
   const goToDashboard = () => { if (role) navigate(`/${role}`); };
 
   const logout = () => {
-    localStorage.clear();
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
     setOpen(false);
     navigate('/login');
   };

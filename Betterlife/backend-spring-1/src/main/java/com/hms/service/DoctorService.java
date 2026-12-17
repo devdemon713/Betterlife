@@ -103,8 +103,9 @@ public class DoctorService {
 
     @Transactional
     public MessageResponse deactivateDoctor(Long userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> AppException.notFound("User not found"));
+        Doctor doctor = doctorRepository.findByUserId(userId)
+                .orElseThrow(() -> AppException.notFound("Doctor not found"));
+        User user = doctor.getUser();
         user.setActive(false);
         userRepository.save(user);
         return MessageResponse.builder().message("Doctor deactivated successfully").build();
@@ -112,8 +113,9 @@ public class DoctorService {
 
     @Transactional
     public MessageResponse restoreDoctor(Long userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(() -> AppException.notFound("User not found"));
+        Doctor doctor = doctorRepository.findByUserId(userId)
+                .orElseThrow(() -> AppException.notFound("Doctor not found"));
+        User user = doctor.getUser();
         user.setActive(true);
         userRepository.save(user);
         return MessageResponse.builder().message("Doctor restored successfully").build();

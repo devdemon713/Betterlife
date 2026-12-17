@@ -33,10 +33,10 @@ export default function AddPatient() {
           <input className={inputCls} placeholder="Full Name" value={form.name} onChange={e => set('name', e.target.value)} required />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input type="email" className={inputCls} placeholder="Email Address" value={form.email} onChange={e => set('email', e.target.value)} required />
-            <input type="password" className={inputCls} placeholder="Access Password" value={form.password} onChange={e => set('password', e.target.value)} required />
+            <input type="password" minLength={8} className={inputCls} placeholder="Access Password" value={form.password} onChange={e => set('password', e.target.value)} required />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input type="number" className={inputCls} placeholder="Age" value={form.age} onChange={e => set('age', e.target.value)} required />
+            <input type="number" min="0" className={inputCls} placeholder="Age" value={form.age} onChange={e => set('age', e.target.value)} required />
             <select className={inputCls} value={form.gender} onChange={e => set('gender', e.target.value)} required>
               <option value="" disabled>Select Gender</option>
               <option value="male">Male</option>

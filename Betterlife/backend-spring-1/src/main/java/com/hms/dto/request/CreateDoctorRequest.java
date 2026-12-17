@@ -2,13 +2,28 @@ package com.hms.dto.request;
 
 import java.math.BigDecimal;
 import java.util.List;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public class CreateDoctorRequest {
+    @NotBlank
     private String name;
+    @NotBlank
+    @Email
     private String email;
+    @NotBlank
+    @Size(min = 8)
     private String password;
+    @NotBlank
     private String specialization;
+    @NotNull
+    @DecimalMin("0.0")
     private BigDecimal consultationFee;
+    @NotEmpty
     private List<String> availableDays;
 
     public CreateDoctorRequest() {}

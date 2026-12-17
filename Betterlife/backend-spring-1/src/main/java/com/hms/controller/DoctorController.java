@@ -3,10 +3,15 @@ package com.hms.controller;
 import com.hms.dto.request.CreateDoctorRequest;
 import com.hms.dto.response.DoctorDto;
 import com.hms.dto.response.MessageResponse;
+import jakarta.validation.Valid;
+import com.hms.enums.UserRole;
+import com.hms.exception.AppException;
+import com.hms.security.HmsPrincipal;
 import com.hms.service.DoctorService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,7 +30,7 @@ public class DoctorController {
     /** POST /api/doctors/create — create new user+doctor (admin only) */
     @PostMapping("/create")
     @PreAuthorize("hasRole('admin')")
-    public ResponseEntity<Map<String, Object>> createDoctorWithUser(@RequestBody CreateDoctorRequest req) {
+    public ResponseEntity<Map<String, Object>> createDoctorWithUser(@Valid @RequestBody CreateDoctorRequest req) {
         DoctorDto doctor = doctorService.createDoctorWithUser(req);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(Map.of("message", "Doctor created successfully", "doctor", doctor));
@@ -35,7 +40,11 @@ public class DoctorController {
     @GetMapping
     @PreAuthorize("hasAnyRole('admin','patient','doctor')")
     public ResponseEntity<List<DoctorDto>> getDoctors(
-            @RequestParam(value = "inactive", defaultValue = "false") boolean inactive) {
+            @RequestParam(value = "inactive", defaultValue = "false") boolean inactive,
+            @AuthenticationPrincipal HmsPrincipal principal) {
+        if (inactive && principal.getUser().getRole() != UserRole.admin) {
+            throw AppException.forbidden("Access denied");
+        }
         if (inactive) {
             return ResponseEntity.ok(doctorService.getInactiveDoctors());
         }

@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.hms.dto.request.ChatRequest;
 import com.hms.service.ChatService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/chat")
@@ -24,7 +25,7 @@ public class ChatController {
 
     @PostMapping("/gemini")
     @PreAuthorize("isAuthenticated()")
-    public ResponseEntity<Map<String, String>> chat(@RequestBody ChatRequest req) {
+    public ResponseEntity<Map<String, String>> chat(@Valid @RequestBody ChatRequest req) {
         String reply = chatService.chat(req);
         return ResponseEntity.ok(Map.of("reply", reply));
     }

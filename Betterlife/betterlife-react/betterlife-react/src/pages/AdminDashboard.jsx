@@ -29,7 +29,7 @@ export default function AdminDashboard() {
   const [view, setView] = useState('viewDoctors');
 
   return (
-    <DashboardLayout title="Receptionist Portal">
+    <DashboardLayout title="Administrator Portal">
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10 bg-[#0a0f1d]">
         <div className="absolute -top-20 -left-20 w-96 h-96 bg-blue-600/15 blur-[100px] rounded-full"></div>
         <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-emerald-500/10 blur-[120px] rounded-full"></div>

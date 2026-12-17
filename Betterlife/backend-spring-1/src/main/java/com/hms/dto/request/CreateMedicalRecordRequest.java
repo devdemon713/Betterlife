@@ -1,8 +1,14 @@
 package com.hms.dto.request;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
 public class CreateMedicalRecordRequest {
+    @NotNull
     private Long appointmentId;
+    @NotBlank
     private String diagnosis;
+    @NotBlank
     private String prescription;
     private String notes;
 

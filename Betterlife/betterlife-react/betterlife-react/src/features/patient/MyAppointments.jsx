@@ -56,9 +56,9 @@ export default function MyAppointments() {
                     <p className="text-[9px] text-slate-500 font-black uppercase tracking-tighter mb-0.5">Reference ID</p>
                     <p className="text-white text-xs font-mono tracking-widest">#{appt._id?.slice(-6)?.toUpperCase()}</p>
                   </div>
-                  <div className="px-4 py-2 bg-emerald-500/10 rounded-xl border border-emerald-500/10">
-                    <p className="text-[9px] text-emerald-500/70 font-black uppercase tracking-tighter mb-0.5">Status</p>
-                    <p className="text-emerald-400 text-xs font-bold uppercase">Confirmed</p>
+                  <div className={`px-4 py-2 rounded-xl border ${appt.status === 'completed' ? 'bg-slate-500/10 border-slate-500/10' : 'bg-emerald-500/10 border-emerald-500/10'}`}>
+                    <p className={`text-[9px] font-black uppercase tracking-tighter mb-0.5 ${appt.status === 'completed' ? 'text-slate-400' : 'text-emerald-500/70'}`}>Status</p>
+                    <p className={`text-xs font-bold uppercase ${appt.status === 'completed' ? 'text-slate-300' : 'text-emerald-400'}`}>{appt.status}</p>
                   </div>
                 </div>
               </div>

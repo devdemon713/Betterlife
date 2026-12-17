@@ -14,10 +14,15 @@ export default function BookAppointment() {
   const set = (k, v) => setForm(p => ({ ...p, [k]: v }));
 
   const selectedDoctor = doctors.find(doc => doc._id === form.doctorId);
+  const now = new Date();
+  const minDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
   const isDateAllowed = (dateString) => {
     if (!selectedDoctor || !dateString) return true;
-    const day = new Date(dateString).toLocaleDateString('en-US', { weekday: 'long' });
+    const day = new Date(`${dateString}T00:00:00Z`).toLocaleDateString('en-US', {
+      weekday: 'long',
+      timeZone: 'UTC',
+    });
     return selectedDoctor.availableDays?.includes(day);
   };
 
@@ -85,6 +90,7 @@ export default function BookAppointment() {
             <label className="block text-[10px] font-black text-cyan-500 uppercase tracking-widest ml-4 mb-2">Preferred Date</label>
             <input
               type="date"
+              min={minDate}
               value={form.date}
               onChange={e => set('date', e.target.value)}
               className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white focus:outline-none focus:ring-2 focus:ring-cyan-500/50 transition-all backdrop-blur-sm appearance-none cursor-pointer"

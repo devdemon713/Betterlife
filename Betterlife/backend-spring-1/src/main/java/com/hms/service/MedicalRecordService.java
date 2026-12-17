@@ -68,6 +68,10 @@ public class MedicalRecordService {
         Doctor doctor = doctorRepository.findByUserId(currentUser.getId())
                 .orElseThrow(() -> AppException.notFound("Doctor profile not found"));
 
+        if (!appointment.getDoctor().getId().equals(doctor.getId())) {
+            throw AppException.forbidden("Access denied");
+        }
+
         MedicalRecord record = MedicalRecord.builder()
                 .appointment(appointment)
                 .doctor(doctor)
@@ -130,9 +134,7 @@ public class MedicalRecordService {
         Appointment appointment = appointmentRepository.findById(appointmentId)
                 .orElseThrow(() -> AppException.notFound("Appointment not found"));
 
-        // Check relationship
-        boolean hasRelation = appointmentRepository.existsByDoctorAndPatient(doctor, appointment.getPatient());
-        if (!hasRelation) {
+        if (!appointment.getDoctor().getId().equals(doctor.getId())) {
             throw AppException.forbidden("Access denied");
         }
 

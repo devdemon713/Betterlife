@@ -78,15 +78,12 @@ export default function Footer() {
           </div>
 
           <div className="bg-white/5 p-6 rounded-3xl border border-white/10 backdrop-blur-sm">
-            <h3 className="text-white font-bold mb-2">Hospital Status</h3>
+            <h3 className="text-white font-bold mb-2">Deployment</h3>
             <div className="flex items-center gap-2 mb-4">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-              </span>
-              <span className="text-emerald-400 text-xs font-mono uppercase">Systems Operational</span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-slate-500"></span>
+              <span className="text-slate-300 text-xs font-mono uppercase">Status depends on your server</span>
             </div>
-            <p className="text-slate-500 text-xs mb-4">Verified secure & HIPAA compliant medical data management.</p>
+            <p className="text-slate-500 text-xs mb-4">Configure and review data protection for your deployment.</p>
             <div className="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
               <div className="h-full bg-blue-600 w-full"></div>
             </div>

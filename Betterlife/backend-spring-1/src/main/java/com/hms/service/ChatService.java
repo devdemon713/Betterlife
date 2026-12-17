@@ -61,7 +61,7 @@ public class ChatService {
             throw AppException.badRequest("message is required");
         }
         if (message.length() > MAX_MESSAGE_CHARS) {
-            throw AppException.internalError("message too long");
+            throw AppException.badRequest("message must be at most " + MAX_MESSAGE_CHARS + " characters");
         }
 
         List<String> candidates = getModelCandidates();

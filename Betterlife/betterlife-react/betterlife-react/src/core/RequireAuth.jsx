@@ -5,11 +5,11 @@ export function RequireAuth({ children, roles }) {
   const role = localStorage.getItem('role');
   const location = useLocation();
 
-  if (!token) {
+  if (!token || !role) {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  if (roles && role) {
+  if (roles) {
     const isAdmin = role === 'admin';
     const hasAccess = roles.includes(role);
     if (!hasAccess && !isAdmin) {

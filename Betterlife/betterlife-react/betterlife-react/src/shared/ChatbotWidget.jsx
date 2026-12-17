@@ -6,7 +6,7 @@ export default function ChatbotWidget() {
   const [sending, setSending] = useState(false);
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([
-    { role: 'bot', text: 'Hi! Ask me anything about your appointments, prescriptions, or records.' }
+    { role: 'bot', text: 'Hi! I can help with general questions about using BetterLife. I cannot access your personal records or provide medical advice.' }
   ]);
   const scrollRef = useRef(null);
 

@@ -5,6 +5,7 @@ import com.hms.dto.response.AppointmentDto;
 import com.hms.dto.response.MessageResponse;
 import com.hms.security.HmsPrincipal;
 import com.hms.service.AppointmentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -28,7 +29,7 @@ public class AppointmentController {
     @PostMapping
     @PreAuthorize("hasRole('patient')")
     public ResponseEntity<AppointmentDto> createAppointment(
-            @RequestBody CreateAppointmentRequest req,
+            @Valid @RequestBody CreateAppointmentRequest req,
             @AuthenticationPrincipal HmsPrincipal principal) {
         AppointmentDto dto = appointmentService.createAppointment(req, principal.getUser());
         return ResponseEntity.status(HttpStatus.CREATED).body(dto);
@@ -53,7 +54,9 @@ public class AppointmentController {
     /** PUT /api/appointments/:appointmentId/complete */
     @PutMapping("/{appointmentId}/complete")
     @PreAuthorize("hasRole('doctor')")
-    public ResponseEntity<MessageResponse> markCompleted(@PathVariable Long appointmentId) {
-        return ResponseEntity.ok(appointmentService.markCompleted(appointmentId));
+    public ResponseEntity<MessageResponse> markCompleted(
+            @PathVariable Long appointmentId,
+            @AuthenticationPrincipal HmsPrincipal principal) {
+        return ResponseEntity.ok(appointmentService.markCompleted(appointmentId, principal.getUser()));
     }
 }

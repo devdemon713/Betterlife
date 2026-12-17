@@ -21,10 +21,15 @@ export default function CreateDoctor() {
 
   const submit = async (e) => {
     e.preventDefault(); setMessage(''); setStatus(null);
+    if (form.availableDays.length === 0) {
+      setMessage('Select at least one available day.');
+      setStatus('error');
+      return;
+    }
     try {
       const res = await api.post('/doctors/create', { ...form, consultationFee: Number(form.consultationFee) });
       setMessage(res?.message ?? 'Doctor created successfully'); setStatus('success');
-      setForm({ name: '', email: '', password: '', specialization: '', consultationFee: 0 });
+      setForm({ name: '', email: '', password: '', specialization: '', consultationFee: 0, availableDays: [] });
     } catch (err) { setMessage(err?.error?.message || 'Error creating doctor'); setStatus('error'); }
   };
 
@@ -38,17 +43,17 @@ export default function CreateDoctor() {
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
           </div>
           <h2 className="text-3xl font-black text-white tracking-tight">Onboard Doctor</h2>
-          <p className="text-slate-400 mt-2 text-sm uppercase tracking-widest font-bold italic opacity-70">✦ Receptionist Access</p>
+          <p className="text-slate-400 mt-2 text-sm uppercase tracking-widest font-bold italic opacity-70">✦ Administrator Access</p>
         </div>
         <form onSubmit={submit} className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input className={inputCls} placeholder="Doctor Name" value={form.name} onChange={e => set('name', e.target.value)} required />
             <input type="email" className={inputCls} placeholder="Email Address" value={form.email} onChange={e => set('email', e.target.value)} required />
           </div>
-          <input type="password" className={inputCls} placeholder="System Password" value={form.password} onChange={e => set('password', e.target.value)} required />
+          <input type="password" minLength={8} className={inputCls} placeholder="System Password" value={form.password} onChange={e => set('password', e.target.value)} required />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <input className={inputCls} placeholder="Specialization" value={form.specialization} onChange={e => set('specialization', e.target.value)} required />
-            <input type="number" className={inputCls} placeholder="Consultation Fee (₹)" value={form.consultationFee} onChange={e => set('consultationFee', e.target.value)} required />
+            <input type="number" min="0" step="0.01" className={inputCls} placeholder="Consultation Fee (₹)" value={form.consultationFee} onChange={e => set('consultationFee', e.target.value)} required />
           </div>
           <div>
             <p className="text-[10px] uppercase tracking-[0.3em] font-black text-slate-400 mb-3">Doctor Available Days</p>

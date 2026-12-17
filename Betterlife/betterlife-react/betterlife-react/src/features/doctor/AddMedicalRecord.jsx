@@ -47,7 +47,10 @@ export default function AddMedicalRecord({ appointmentId }) {
       setMessage('Medical record synchronized successfully'); setStatus('success');
       setForm({ diagnosis: '', prescription: '', notes: '' }); setSelectedFile(null);
       await loadHistory();
-    } catch { setMessage('Protocol Error: Failed to save record'); setStatus('error'); }
+    } catch (error) {
+      setMessage(error?.error?.message || error?.message || 'Failed to save medical record');
+      setStatus('error');
+    }
   };
 
   const inputCls = "w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-teal-500/50 transition-all backdrop-blur-sm";

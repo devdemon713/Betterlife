@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../shared/Navbar';
 import Footer from '../shared/Footer';
@@ -14,27 +15,27 @@ export function AboutPage() {
   const offerItems = [
     'Role-based dashboards for all users',
     'Secure appointment lifecycle',
-    'Encrypted digital medical records',
+    'Appointment-linked digital medical records',
     'Integrated staff management',
-    'High-performance MERN architecture',
+    'React frontend with a Spring Boot backend',
   ];
 
   const values = [
     {
       title: 'Trust & Security',
-      desc: 'Bank-grade JWT encryption and role-based access control to keep patient data private.',
+      desc: 'JWT-based authentication and role-based access control help protect patient data.',
       icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
       color: 'text-blue-400',
     },
     {
       title: 'Efficiency',
-      desc: 'Advanced scheduling algorithms that minimize wait times and maximize clinical throughput.',
+      desc: 'Doctor availability helps guide appointment booking and schedule management.',
       icon: 'M13 10V3L4 14h7v7l9-11h-7z',
       color: 'text-emerald-400',
     },
     {
       title: 'Modern Tech',
-      desc: 'Leveraging the MERN stack for a lightning-fast, scalable, and future-proof experience.',
+      desc: 'A React frontend and Java Spring Boot backend support the clinical workflows.',
       icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4',
       color: 'text-purple-400',
     },
@@ -118,8 +119,8 @@ export function AboutPage() {
 export function ServicesPage() {
   const services = [
     { title: 'Appointment Management', desc: 'Patients can book appointments easily while doctors manage their schedules with real-time updates.', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z', color: 'text-blue-400', bg: 'bg-blue-500/20', border: 'hover:border-blue-500/50' },
-    { title: 'Role-Based Dashboards', desc: 'Separate dashboards for Receptionists, Doctors, and Patients ensure controlled access and smooth workflows.', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z', color: 'text-emerald-400', bg: 'bg-emerald-500/20', border: 'hover:border-emerald-500/50' },
-    { title: 'Patient Management', desc: 'Receptionists can add, deactivate, and restore patients while maintaining complete records securely.', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01', color: 'text-purple-400', bg: 'bg-purple-500/20', border: 'hover:border-purple-500/50' },
+    { title: 'Role-Based Dashboards', desc: 'Separate dashboards for administrators, doctors, and patients support role-specific workflows.', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z', color: 'text-emerald-400', bg: 'bg-emerald-500/20', border: 'hover:border-emerald-500/50' },
+    { title: 'Patient Management', desc: 'Administrators can add, deactivate, and restore patient accounts.', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01', color: 'text-purple-400', bg: 'bg-purple-500/20', border: 'hover:border-purple-500/50' },
     { title: 'Doctor Management', desc: 'Comprehensive tools to manage medical staff, credentials, and availability without data loss.', icon: 'M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z', color: 'text-cyan-400', bg: 'bg-cyan-500/20', border: 'hover:border-cyan-500/50' },
     { title: 'Medical Records', desc: 'Secure EMR storage linked directly to appointments, facilitating fast and accurate clinical decisions.', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', color: 'text-rose-400', bg: 'bg-rose-500/20', border: 'hover:border-rose-500/50' },
     { title: 'Secure Authentication', desc: 'Advanced JWT encryption and protected routes ensure that sensitive medical data stays private.', icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z', color: 'text-amber-400', bg: 'bg-amber-500/20', border: 'hover:border-amber-500/50' },
@@ -161,7 +162,7 @@ export function ServicesPage() {
             </div>
             <h2 className="text-3xl md:text-5xl font-black mb-6 text-white">Ready to Upgrade Your Care?</h2>
             <p className="text-blue-100 mb-10 text-lg max-w-2xl mx-auto font-medium">
-              Join 50+ medical centers currently using BetterLife to redefine their patient experience.
+              Bring appointment scheduling and clinical records together in one portal.
             </p>
             <Link
               to="/contact"
@@ -179,11 +180,19 @@ export function ServicesPage() {
 }
 
 export function ContactPage() {
+  const [contact, setContact] = useState({ name: '', email: '', message: '' });
   const contactDetails = [
     { label: 'Address', value: '123 Medical Avenue, Health City, India', icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z' },
     { label: 'Phone', value: '+91 98765 43210', icon: 'M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z' },
     { label: 'Email', value: 'support@betterlife.com', icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
   ];
+
+  const submitContact = (event) => {
+    event.preventDefault();
+    const subject = encodeURIComponent(`Website inquiry from ${contact.name}`);
+    const body = encodeURIComponent(`Name: ${contact.name}\nEmail: ${contact.email}\n\n${contact.message}`);
+    window.location.href = `mailto:support@betterlife.com?subject=${subject}&body=${body}`;
+  };
 
   return (
     <div className="bg-[#0a0f1d] min-h-screen flex flex-col overflow-x-hidden">
@@ -221,12 +230,13 @@ export function ContactPage() {
         </div>
         <div className="p-8 rounded-[2rem] bg-white/5 border border-white/10 backdrop-blur-md shadow-xl">
           <h2 className="text-2xl font-bold text-white mb-6">Send a Message</h2>
-          <div className="space-y-4">
-            <input className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all" placeholder="Your Name" />
-            <input type="email" className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all" placeholder="Your Email" />
-            <textarea rows={5} className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all resize-none" placeholder="Your Message"></textarea>
-            <button className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl transition-all">Send Message</button>
-          </div>
+          <form onSubmit={submitContact} className="space-y-4">
+            <input value={contact.name} onChange={event => setContact({ ...contact, name: event.target.value })} required className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all" placeholder="Your Name" />
+            <input type="email" value={contact.email} onChange={event => setContact({ ...contact, email: event.target.value })} required className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all" placeholder="Your Email" />
+            <textarea rows={5} value={contact.message} onChange={event => setContact({ ...contact, message: event.target.value })} required className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all resize-none" placeholder="Your Message"></textarea>
+            <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl transition-all">Open Email to Send</button>
+            <p className="text-slate-500 text-xs text-center">Your default email application will open with the message filled in.</p>
+          </form>
         </div>
       </section>
       <Footer />

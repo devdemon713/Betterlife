@@ -1,13 +1,17 @@
 package com.hms.dto.request;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 
 public class CreateAppointmentRequest {
+    @NotNull
     private Long doctorId;
+    @NotBlank
     private String appointmentDate;
     private String timeSlot;
 

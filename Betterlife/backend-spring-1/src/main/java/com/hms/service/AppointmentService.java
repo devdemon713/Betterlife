@@ -3,6 +3,8 @@ package com.hms.service;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -51,6 +53,17 @@ public class AppointmentService {
 
     @Transactional
     public AppointmentDto createAppointment(CreateAppointmentRequest req, User currentUser) {
+        if (req.getDoctorId() == null) {
+            throw AppException.badRequest("doctorId is required");
+        }
+        OffsetDateTime appointmentDate = req.getParsedAppointmentDate();
+        if (appointmentDate == null) {
+            throw AppException.badRequest("Invalid appointment date");
+        }
+        if (appointmentDate.toLocalDate().isBefore(LocalDate.now())) {
+            throw AppException.badRequest("Appointment date cannot be in the past");
+        }
+
         Patient patient = patientRepository.findByUserId(currentUser.getId())
                 .orElseThrow(() -> AppException.notFound("Patient profile not found"));
 
@@ -58,11 +71,7 @@ public class AppointmentService {
                 .filter(d -> d.getUser().isActive())
                 .orElseThrow(() -> AppException.notFound("Doctor not found"));
 
-        if (req.getParsedAppointmentDate() == null) {
-            throw AppException.badRequest("Invalid appointment date");
-        }
-
-        String requestedDay = req.getParsedAppointmentDate().toLocalDate().getDayOfWeek().name();
+        String requestedDay = appointmentDate.toLocalDate().getDayOfWeek().name();
         List<String> availableDays = doctor.getAvailableDays() != null && !doctor.getAvailableDays().isBlank()
                 ? Arrays.asList(doctor.getAvailableDays().split(","))
                 : List.of();
@@ -80,7 +89,7 @@ public class AppointmentService {
                 .patient(patient)
                 .doctor(doctor)
                 .status(AppointmentStatus.booked)
-                .appointmentDate(req.getParsedAppointmentDate())
+                .appointmentDate(appointmentDate)
                 .timeSlot(req.getTimeSlot() != null ? req.getTimeSlot() : "10:00 AM")
                 .build();
 
@@ -114,9 +123,12 @@ public class AppointmentService {
     }
 
     @Transactional
-    public MessageResponse markCompleted(Long appointmentId) {
+    public MessageResponse markCompleted(Long appointmentId, User currentUser) {
         Appointment appointment = appointmentRepository.findById(appointmentId)
                 .orElseThrow(() -> AppException.notFound("Appointment not found"));
+        if (!appointment.getDoctor().getUser().getId().equals(currentUser.getId())) {
+            throw AppException.forbidden("Access denied");
+        }
         appointment.setStatus(AppointmentStatus.completed);
         appointmentRepository.save(appointment);
         return MessageResponse.builder().message("Appointment marked as completed").build();

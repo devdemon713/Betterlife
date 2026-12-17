@@ -1,10 +1,24 @@
 package com.hms.dto.request;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
 public class CreatePatientRequest {
+    @NotBlank
     private String name;
+    @NotBlank
+    @Email
     private String email;
+    @NotBlank
+    @Size(min = 8)
     private String password;
+    @NotNull
+    @Min(0)
     private Integer age;
+    @NotBlank
     private String gender;
     private String bloodGroup;
     private String contactNumber;

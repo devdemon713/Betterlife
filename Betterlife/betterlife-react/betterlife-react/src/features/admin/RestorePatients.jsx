@@ -20,7 +20,7 @@ export default function RestorePatients() {
     <div className="space-y-8">
       <div className="flex justify-between items-end">
         <div><h3 className="text-3xl font-black text-white tracking-tight">System Archives</h3><p className="text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] italic">✦ Deactivated Patient Registry</p></div>
-        <div className="hidden md:block"><span className="px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-400 text-[10px] font-black uppercase">Security Level: Receptionist</span></div>
+        <div className="hidden md:block"><span className="px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-400 text-[10px] font-black uppercase">Administrator Access</span></div>
       </div>
       {patients.length === 0 ? (
         <div className="text-center py-24 bg-white/5 rounded-[2.5rem] border border-dashed border-white/10 backdrop-blur-sm">

@@ -6,6 +6,7 @@ import com.hms.dto.response.MedicalRecordFileDto;
 import com.hms.dto.response.MessageResponse;
 import com.hms.security.HmsPrincipal;
 import com.hms.service.MedicalRecordService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -31,7 +32,7 @@ public class MedicalRecordController {
     @PostMapping
     @PreAuthorize("hasRole('doctor')")
     public ResponseEntity<Map<String, Object>> createRecord(
-            @RequestBody CreateMedicalRecordRequest req,
+            @Valid @RequestBody CreateMedicalRecordRequest req,
             @AuthenticationPrincipal HmsPrincipal principal) throws IOException {
         MedicalRecordDto record = medicalRecordService.createMedicalRecord(req, principal.getUser());
         return ResponseEntity.status(HttpStatus.CREATED)
