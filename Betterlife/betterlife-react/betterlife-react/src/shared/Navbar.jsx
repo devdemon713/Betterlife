@@ -27,7 +27,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`fixed top-0 z-50 w-full px-4 transition-all duration-500 ${scrolled ? 'py-4' : 'py-8'}`}>
+    <nav className={`relative z-50 w-full px-4 transition-all duration-500 ${scrolled ? 'py-4' : 'py-8'}`}>
       <div className={`max-w-7xl mx-auto px-6 py-3 flex justify-between items-center rounded-[2.5rem] border transition-all duration-500 perspective-1000 ${
         scrolled
           ? 'bg-white/40 backdrop-blur-2xl border-white/40 shadow-[0_20px_50px_rgba(0,0,0,0.1)]'
