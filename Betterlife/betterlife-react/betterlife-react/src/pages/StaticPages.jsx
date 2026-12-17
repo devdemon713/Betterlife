@@ -45,7 +45,7 @@ export function AboutPage() {
     <div className="bg-[#0a0f1d] min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
       <BG />
-      <section className="relative pt-32 pb-12 px-6">
+      <section className="relative pt-8 pb-12 px-6">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <div className="inline-block px-4 py-1.5 mb-6 rounded-full border border-blue-500/30 bg-blue-500/10 backdrop-blur-md">
             <span className="text-blue-400 text-sm font-bold tracking-widest uppercase italic">✦ Discover Our Vision</span>
@@ -130,7 +130,7 @@ export function ServicesPage() {
     <div className="bg-[#0a0f1d] min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
       <BG />
-      <section className="relative pt-32 pb-12 px-6">
+      <section className="relative pt-8 pb-12 px-6">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <h1 className="text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
             Our <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">Services</span>
@@ -198,7 +198,7 @@ export function ContactPage() {
     <div className="bg-[#0a0f1d] min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
       <BG />
-      <section className="relative pt-32 pb-12 px-6">
+      <section className="relative pt-8 pb-12 px-6">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <h1 className="text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
             Get in <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">Touch</span>

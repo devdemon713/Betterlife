@@ -18,7 +18,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 brightness-50 contrast-150"></div>
       </div>
 
-      <section className="relative w-full pt-32 pb-16 md:pt-48 md:pb-24 px-6 flex-shrink-0">
+      <section className="relative w-full pt-8 pb-16 md:pt-12 md:pb-24 px-6 flex-shrink-0">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <div className="inline-block px-4 py-1.5 mb-6 rounded-full border border-blue-500/30 bg-blue-500/10 backdrop-blur-md">
             <span className="text-blue-400 text-sm font-bold tracking-widest uppercase italic">✦ The Future of Healthcare Management</span>
