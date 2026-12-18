@@ -51,7 +51,7 @@ export default function BookAppointment() {
           <div className="inline-block p-4 rounded-2xl bg-cyan-500/10 text-cyan-400 mb-4 shadow-inner">
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
           </div>
-          <h2 className="text-3xl font-black text-white tracking-tight">Schedule Visit</h2>
+          <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Schedule Visit</h2>
           <p className="text-slate-400 mt-2 text-[10px] font-black uppercase tracking-[0.2em] italic opacity-60">✦ BetterLife Appointment Protocol</p>
         </div>
 

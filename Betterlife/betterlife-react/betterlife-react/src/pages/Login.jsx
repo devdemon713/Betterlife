@@ -29,9 +29,9 @@ export default function Login() {
   };
 
   return (
-    <div className="bg-[#0a0f1d] min-h-screen flex flex-col overflow-hidden">
+    <div className="bg-[#0a0f1d] min-h-screen flex flex-col overflow-x-clip">
       <Navbar />
-      <main className="flex-1 flex items-center justify-center relative overflow-hidden px-4 py-10">
+      <main className="flex-1 flex items-center justify-center relative overflow-x-clip px-4 py-8 sm:py-10">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-blue-600/20 blur-[120px] rounded-full"></div>
           <div className="absolute -bottom-[10%] -right-[10%] w-[50%] h-[50%] bg-emerald-500/10 blur-[120px] rounded-full"></div>

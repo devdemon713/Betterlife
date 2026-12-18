@@ -21,7 +21,7 @@ export default function RestoreDoctors() {
   return (
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-2">
-        <div><h3 className="text-3xl font-black text-white tracking-tight">Staff Recovery</h3><p className="text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] italic">✦ Inactive Medical Professionals</p></div>
+        <div><h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">Staff Recovery</h3><p className="text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] italic">✦ Inactive Medical Professionals</p></div>
         {error && <span className="text-red-400 text-[10px] font-bold uppercase">{error}</span>}
       </div>
       {doctors.length === 0 ? (

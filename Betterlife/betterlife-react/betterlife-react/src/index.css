@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body { min-height: 100%; }
-body { margin: 0; background: #0a0f1d; min-height: 100vh; width: 100%; overflow-x: hidden; }
+html, body { min-height: 100%; width: 100%; }
+body { margin: 0; background: #0a0f1d; min-height: 100vh; }
 #root { min-height: 100vh; width: 100%; }
 img, video, canvas, svg { max-width: 100%; }
 
@@ -13,5 +13,17 @@ img, video, canvas, svg { max-width: 100%; }
 .mask-contain { -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; }
 
 @media (max-width: 640px) {
-  input, select, textarea { max-width: 100%; }
+  input, select, textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  button {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  h1, h2, h3, h4, p, a, label, td, th {
+    overflow-wrap: anywhere;
+  }
 }

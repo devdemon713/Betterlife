@@ -21,7 +21,7 @@ export default function PatientDashboard() {
 
   return (
     <DashboardLayout title="Health Portal">
-      <div className="space-y-10">
+      <div className="min-w-0 space-y-6 sm:space-y-10">
         <div className="relative p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-emerald-600 to-teal-700 shadow-2xl shadow-emerald-900/30 overflow-hidden">
           <div className="relative z-10 max-w-2xl">
             <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight italic">Hello, Patient</h2>
@@ -30,7 +30,7 @@ export default function PatientDashboard() {
             </p>
           </div>
           <div className="absolute right-[-5%] top-[-20%] opacity-20 pointer-events-none">
-            <svg width="300" height="300" viewBox="0 0 200 200" fill="none">
+            <svg className="w-40 sm:w-72" viewBox="0 0 200 200" fill="none">
               <path d="M40 100 Q 60 40, 100 100 T 160 100" stroke="white" strokeWidth="2" fill="none" />
               <circle cx="100" cy="100" r="80" stroke="white" strokeWidth="1" strokeDasharray="4 4" />
             </svg>

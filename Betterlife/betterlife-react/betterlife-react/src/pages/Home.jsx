@@ -69,7 +69,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="relative py-10 px-6 flex-shrink-0">
+      <section className="relative py-10 px-4 sm:px-6 flex-shrink-0">
         <div className="max-w-5xl mx-auto">
           <div className="p-7 sm:p-12 md:p-20 rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-blue-600 to-blue-800 shadow-2xl relative overflow-hidden text-center border border-white/10">
             <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
@@ -77,11 +77,11 @@ export default function Home() {
                 <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
               </svg>
             </div>
-            <h2 className="text-3xl md:text-5xl font-black mb-6 text-white">Ready to Upgrade Your Care?</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-black mb-6 text-white">Ready to Upgrade Your Care?</h2>
             <p className="text-blue-100 mb-10 text-lg max-w-2xl mx-auto font-medium">
               Bring appointment scheduling and clinical records together in one portal.
             </p>
-            <Link to="/login" className="inline-block bg-white text-blue-700 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-blue-50 transition-all hover:scale-105 active:scale-95 shadow-xl">
+            <Link to="/login" className="inline-flex w-full sm:w-auto justify-center bg-white text-blue-700 px-6 sm:px-10 py-4 rounded-2xl font-bold text-base sm:text-lg hover:bg-blue-50 transition-all hover:scale-105 active:scale-95 shadow-xl">
               Sign In to Your Account
             </Link>
           </div>

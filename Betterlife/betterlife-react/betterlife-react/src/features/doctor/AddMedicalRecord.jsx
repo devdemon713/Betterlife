@@ -56,9 +56,9 @@ export default function AddMedicalRecord({ appointmentId }) {
   const inputCls = "w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-teal-500/50 focus:border-teal-500/50 transition-all backdrop-blur-sm";
 
   return (
-    <div className="w-full max-w-lg mx-auto">
-      <div className="p-8 rounded-[2.5rem] bg-slate-900/40 border border-white/10 backdrop-blur-2xl shadow-2xl">
-        <div className="flex items-center gap-4 mb-8">
+    <div className="w-full max-w-lg min-w-0 mx-auto">
+      <div className="p-4 sm:p-6 md:p-8 rounded-[1.75rem] sm:rounded-[2.5rem] bg-slate-900/40 border border-white/10 backdrop-blur-2xl shadow-2xl">
+        <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
           <div className="p-3 rounded-2xl bg-teal-500/10 text-teal-400">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
           </div>
@@ -77,8 +77,8 @@ export default function AddMedicalRecord({ appointmentId }) {
           <button type="submit" className="w-full bg-gradient-to-r from-teal-600 to-emerald-600 text-white font-black py-4 rounded-2xl transition-all duration-300 uppercase tracking-widest shadow-lg mt-2">Commit to Ledger</button>
         </form>
 
-        <div className="mt-10 pt-8 border-t border-white/10">
-          <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-white/10">
+          <div className="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
             <div><h5 className="text-white font-black tracking-tight">Previous Records</h5><p className="text-slate-500 text-[10px] font-black uppercase tracking-widest">Patient-wise history</p></div>
             <button onClick={loadHistory} className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-white text-[10px] font-black uppercase tracking-widest border border-white/10 transition-all">Refresh</button>
           </div>
@@ -93,12 +93,12 @@ export default function AddMedicalRecord({ appointmentId }) {
             <div className="space-y-3">
               {history.map((h, i) => (
                 <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-4">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between">
                     <div className="min-w-0">
                       <div className="text-white font-black truncate">{h.diagnosis}</div>
                       <div className="text-slate-500 text-[10px] font-black uppercase tracking-widest">{new Date(h.createdAt).toLocaleDateString()} • Dr. {h.doctorId?.userId?.name || 'Unknown'}</div>
                     </div>
-                    <div className="bg-slate-900/60 px-3 py-2 rounded-xl border border-white/5">
+                    <div className="max-w-full break-words bg-slate-900/60 px-3 py-2 rounded-xl border border-white/5">
                       <div className="text-[9px] text-slate-500 font-black uppercase">Prescription</div>
                       <div className="text-teal-400 text-xs font-bold">{h.prescription}</div>
                     </div>
@@ -109,9 +109,9 @@ export default function AddMedicalRecord({ appointmentId }) {
                       <div className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2">Attachments</div>
                       <div className="space-y-2">
                         {h.files.map((f, fi) => (
-                          <div key={fi} className="flex items-center justify-between gap-3 bg-slate-900/40 rounded-2xl p-3 border border-white/5">
+                          <div key={fi} className="flex flex-col gap-3 bg-slate-900/40 rounded-2xl p-3 border border-white/5 sm:flex-row sm:items-center sm:justify-between">
                             <div className="min-w-0"><div className="text-slate-200 text-xs font-bold truncate">{f.originalName || 'Attachment'}</div><div className="text-slate-500 text-[10px] font-black uppercase tracking-widest">{new Date(f.createdAt).toLocaleDateString()}</div></div>
-                            <div className="flex items-center gap-2 shrink-0">
+                            <div className="grid grid-cols-2 gap-2 sm:flex sm:shrink-0">
                               <button onClick={() => viewAttachment(f)} className="bg-white/5 border border-white/10 text-white px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">View</button>
                               <button onClick={() => downloadAttachment(f)} className="bg-teal-500/10 border border-teal-500/20 text-teal-400 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Download</button>
                             </div>

@@ -30,8 +30,8 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`relative z-50 w-full px-4 transition-all duration-500 ${scrolled ? 'py-4' : 'py-8'}`}>
-      <div className={`max-w-7xl mx-auto px-6 py-3 flex justify-between items-center rounded-[2.5rem] border transition-all duration-500 perspective-1000 ${
+    <nav className={`relative z-50 w-full px-3 sm:px-4 transition-all duration-500 ${scrolled ? 'py-3 sm:py-4' : 'py-4 sm:py-8'}`}>
+      <div className={`max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3 flex justify-between items-center gap-3 rounded-[2rem] sm:rounded-[2.5rem] border transition-all duration-500 perspective-1000 ${
         scrolled
           ? 'bg-white/40 backdrop-blur-2xl border-white/40 shadow-[0_20px_50px_rgba(0,0,0,0.1)]'
           : 'bg-blue-600/5 backdrop-blur-md border-white/20 shadow-none'
@@ -41,7 +41,7 @@ export default function Navbar() {
             <div className="absolute inset-0 bg-blue-400 blur-xl rounded-full opacity-40"></div>
             <img src="/assets/betterlife-logo.png" alt="BetterLife" className="h-11 w-11 rounded-full object-contain relative z-10 filter drop-shadow-md" />
           </div>
-          <span className={`text-2xl font-black tracking-tighter transition-colors duration-300 ${scrolled ? 'text-slate-800' : 'text-white'}`}>
+          <span className={`text-xl sm:text-2xl font-black tracking-tighter transition-colors duration-300 ${scrolled ? 'text-slate-800' : 'text-white'}`}>
             Better<span className="text-blue-500 group-hover:text-blue-400 transition-colors">Life</span>
           </span>
         </Link>
@@ -51,7 +51,7 @@ export default function Navbar() {
             <Link
               key={item}
               to={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
-              className={`px-5 py-2 rounded-full text-sm font-bold transition-all relative group ${scrolled ? 'text-slate-600 hover:text-blue-600' : 'text-white/80 hover:text-white'}`}
+              className={`min-h-11 inline-flex items-center px-5 py-2 rounded-full text-sm font-bold transition-all relative group ${scrolled ? 'text-slate-600 hover:text-blue-600' : 'text-white/80 hover:text-white'}`}
             >
               <span className="relative z-10">{item}</span>
               <span className="absolute inset-0 bg-blue-500/10 rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></span>
@@ -88,7 +88,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className={`md:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-xl border transition-all ${scrolled ? 'bg-white border-slate-200' : 'bg-white/10 border-white/20'}`}
+          className={`md:hidden shrink-0 w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-xl border transition-all ${scrolled ? 'bg-white border-slate-200' : 'bg-white/10 border-white/20'}`}
           onClick={() => setOpen(v => !v)}
           aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={open}
@@ -112,7 +112,7 @@ export default function Navbar() {
               <Link
                 key={item}
                 to={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
-                className="text-xl sm:text-2xl font-black text-slate-800 hover:text-blue-600 transition-colors block"
+                className="min-h-11 text-xl sm:text-2xl font-black text-slate-800 hover:text-blue-600 transition-colors flex items-center"
                 onClick={() => setOpen(false)}
               >
                 {item}

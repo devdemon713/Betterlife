@@ -45,7 +45,7 @@ export function AboutPage() {
     <div className="bg-[#0a0f1d] min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
       <BG />
-      <section className="relative pt-8 pb-12 px-6">
+      <section className="relative pt-8 pb-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <div className="inline-block px-4 py-1.5 mb-6 rounded-full border border-blue-500/30 bg-blue-500/10 backdrop-blur-md">
             <span className="text-blue-400 text-sm font-bold tracking-widest uppercase italic">✦ Discover Our Vision</span>
@@ -130,7 +130,7 @@ export function ServicesPage() {
     <div className="bg-[#0a0f1d] min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
       <BG />
-      <section className="relative pt-8 pb-12 px-6">
+      <section className="relative pt-8 pb-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
             Our <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">Services</span>
@@ -140,7 +140,7 @@ export function ServicesPage() {
       </section>
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {services.map(s => (
-          <div key={s.title} className={`group p-8 rounded-3xl bg-white/5 border border-white/10 ${s.border} transition-all hover:-translate-y-2 backdrop-blur-sm shadow-xl`}>
+          <div key={s.title} className={`group p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/10 ${s.border} transition-all hover:-translate-y-2 backdrop-blur-sm shadow-xl`}>
             <div className={`w-14 h-14 ${s.bg} rounded-2xl flex items-center justify-center mb-6 ${s.color} group-hover:scale-110 transition-transform`}>
               <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={s.icon} />
@@ -152,7 +152,7 @@ export function ServicesPage() {
         ))}
       </section>
 
-      <section className="relative py-10 px-6 flex-shrink-0">
+      <section className="relative py-10 px-4 sm:px-6 flex-shrink-0">
         <div className="max-w-5xl mx-auto">
           <div className="p-7 sm:p-12 md:p-20 rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-blue-600 to-blue-800 shadow-2xl relative overflow-hidden text-center border border-white/10">
             <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
@@ -160,13 +160,13 @@ export function ServicesPage() {
                 <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
               </svg>
             </div>
-            <h2 className="text-3xl md:text-5xl font-black mb-6 text-white">Ready to Upgrade Your Care?</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-black mb-6 text-white">Ready to Upgrade Your Care?</h2>
             <p className="text-blue-100 mb-10 text-lg max-w-2xl mx-auto font-medium">
               Bring appointment scheduling and clinical records together in one portal.
             </p>
             <Link
               to="/contact"
-              className="inline-block bg-white text-blue-700 px-10 py-4 rounded-2xl font-bold text-lg hover:bg-blue-50 transition-all hover:scale-105 active:scale-95 shadow-xl"
+              className="inline-flex w-full sm:w-auto justify-center bg-white text-blue-700 px-6 sm:px-10 py-4 rounded-2xl font-bold text-base sm:text-lg hover:bg-blue-50 transition-all hover:scale-105 active:scale-95 shadow-xl"
             >
               Contact Sales Team
             </Link>
@@ -198,7 +198,7 @@ export function ContactPage() {
     <div className="bg-[#0a0f1d] min-h-screen flex flex-col overflow-x-hidden">
       <Navbar />
       <BG />
-      <section className="relative pt-8 pb-12 px-6">
+      <section className="relative pt-8 pb-12 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
             Get in <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">Touch</span>
@@ -213,15 +213,15 @@ export function ContactPage() {
             <p className="text-slate-400 mb-8 leading-relaxed">We empower healthcare providers with the tools they need to succeed.</p>
             <div className="space-y-6">
               {contactDetails.map(d => (
-                <div key={d.label} className="flex items-center gap-4 group">
+                <div key={d.label} className="flex min-w-0 items-center gap-3 sm:gap-4 group">
                   <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-all duration-300">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={d.icon} />
                     </svg>
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">{d.label}</p>
-                    <p className="text-white font-medium">{d.value}</p>
+                    <p className="break-words text-white font-medium">{d.value}</p>
                   </div>
                 </div>
               ))}

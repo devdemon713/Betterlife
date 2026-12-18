@@ -23,14 +23,14 @@ export default function DoctorDashboard() {
     <DashboardLayout title="Clinical Operations">
       <div className="space-y-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="md:col-span-2 p-8 rounded-[2.5rem] bg-gradient-to-br from-indigo-600 to-blue-700 text-white shadow-2xl shadow-indigo-900/20 relative overflow-hidden">
+          <div className="md:col-span-2 p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2.5rem] bg-gradient-to-br from-indigo-600 to-blue-700 text-white shadow-2xl shadow-indigo-900/20 relative overflow-hidden">
             <div className="relative z-10">
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight">Welcome back, Specialist</h2>
               <p className="text-indigo-100 text-sm mt-2 opacity-80 font-medium italic">You have active consultations waiting in the queue.</p>
             </div>
             <div className="absolute right-[-10%] top-[-20%] w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
           </div>
-          <div className="p-8 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-md flex flex-col justify-center">
+          <div className="p-5 sm:p-8 rounded-[1.75rem] sm:rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-md flex flex-col justify-center">
             <span className="text-indigo-400 text-[10px] font-black uppercase tracking-[0.2em] mb-1">Status</span>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>

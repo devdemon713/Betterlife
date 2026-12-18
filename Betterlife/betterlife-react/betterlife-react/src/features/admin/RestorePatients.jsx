@@ -19,7 +19,7 @@ export default function RestorePatients() {
   return (
     <div className="space-y-8">
       <div className="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-3">
-        <div><h3 className="text-3xl font-black text-white tracking-tight">System Archives</h3><p className="text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] italic">✦ Deactivated Patient Registry</p></div>
+        <div><h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight">System Archives</h3><p className="text-purple-400 text-[10px] font-black uppercase tracking-[0.2em] italic">✦ Deactivated Patient Registry</p></div>
         <div className="hidden md:block"><span className="px-4 py-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-400 text-[10px] font-black uppercase">Administrator Access</span></div>
       </div>
       {patients.length === 0 ? (
@@ -28,7 +28,7 @@ export default function RestorePatients() {
         </div>
       ) : (
         <div className="overflow-x-auto rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl shadow-2xl">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full min-w-[620px] text-left border-collapse">
             <thead className="bg-purple-500/10 border-b border-white/10">
               <tr>
                 <th className="px-6 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Patient Details</th>
