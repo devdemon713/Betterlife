@@ -22,9 +22,9 @@ export default function PatientDashboard() {
   return (
     <DashboardLayout title="Health Portal">
       <div className="space-y-10">
-        <div className="relative p-10 rounded-[3rem] bg-gradient-to-br from-emerald-600 to-teal-700 shadow-2xl shadow-emerald-900/30 overflow-hidden">
+        <div className="relative p-6 sm:p-10 rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-emerald-600 to-teal-700 shadow-2xl shadow-emerald-900/30 overflow-hidden">
           <div className="relative z-10 max-w-2xl">
-            <h2 className="text-4xl font-black text-white tracking-tight italic">Hello, Patient</h2>
+            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight italic">Hello, Patient</h2>
             <p className="text-emerald-50 text-sm mt-3 font-medium opacity-90 leading-relaxed">
               Welcome to your BetterLife command center. From here, you can manage your consultations, access prescriptions, and track your wellness journey in real-time.
             </p>
@@ -37,12 +37,12 @@ export default function PatientDashboard() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 p-2 bg-white/5 border border-white/10 rounded-[2.5rem] w-fit backdrop-blur-xl mx-auto md:mx-0">
+        <div className="grid grid-cols-1 sm:grid-cols-3 items-center gap-2 p-2 bg-white/5 border border-white/10 rounded-[2rem] sm:rounded-[2.5rem] w-full sm:w-fit backdrop-blur-xl mx-auto md:mx-0">
           {navItems.map(item => (
             <button
               key={item.id}
               onClick={() => setView(item.id)}
-              className={`relative px-8 py-4 rounded-[2rem] text-[10px] font-black uppercase tracking-widest transition-all duration-500 ${view === item.id ? 'text-white' : 'text-slate-500 hover:text-emerald-400'}`}
+              className={`relative px-4 sm:px-8 py-4 rounded-[1.5rem] sm:rounded-[2rem] text-[10px] font-black uppercase tracking-widest transition-all duration-500 ${view === item.id ? 'text-white' : 'text-slate-500 hover:text-emerald-400'}`}
             >
               <span className={`absolute inset-0 rounded-[2rem] ${view === item.id ? 'bg-emerald-600 shadow-lg shadow-emerald-900/40' : ''}`}></span>
               <span className="relative z-10 flex items-center gap-3">
@@ -54,7 +54,7 @@ export default function PatientDashboard() {
         </div>
 
         <div className="min-h-[500px]">
-          <div className="bg-white/[0.02] border border-white/5 rounded-[3rem] p-4 md:p-8 backdrop-blur-sm">
+          <div className="bg-white/[0.02] border border-white/5 rounded-[2rem] sm:rounded-[3rem] p-3 sm:p-4 md:p-8 backdrop-blur-sm">
             {views[view]}
           </div>
         </div>

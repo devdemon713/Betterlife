@@ -1,5 +1,5 @@
 server:
-  port: ${SERVER_PORT:5000}
+  port: ${PORT:${SERVER_PORT:5000}}
 
 spring:
   servlet:
@@ -15,11 +15,23 @@ spring:
       ddl-auto: update
 
 app:
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:5173}
   jwt:
     secret: ${APP_JWT_SECRET}
     expiration-ms: ${APP_JWT_EXPIRATION_MS:86400000}
   admin:
-    register-secret: ${APP_ADMIN_REGISTER_SECRET:}
+    register-secret: ${APP_ADMIN_REGISTER_SECRET:hi}
   gemini:
     api-key: ${GEMINI_API_KEY:}
     model: ${GEMINI_MODEL:gemini-2.0-flash}
+
+
+
+
+
+
+
+
+
+

@@ -51,6 +51,13 @@ public class DoctorController {
         return ResponseEntity.ok(doctorService.getActiveDoctors());
     }
 
+    /** GET /api/doctors/all — get every doctor profile, including inactive profiles (admin only) */
+    @GetMapping("/all")
+    @PreAuthorize("hasRole('admin')")
+    public ResponseEntity<List<DoctorDto>> getAllDoctors() {
+        return ResponseEntity.ok(doctorService.getAllDoctors());
+    }
+
     /** GET /api/doctors/inactive — get inactive doctors (admin only) */
     @GetMapping("/inactive")
     @PreAuthorize("hasRole('admin')")

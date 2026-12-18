@@ -42,7 +42,7 @@ export default function AdminDashboard() {
             <button
               key={item.id}
               onClick={() => setView(item.id)}
-              className={`py-3 px-2 text-[10px] md:text-xs font-bold uppercase tracking-tighter md:tracking-wider rounded-2xl transition-all duration-300 ${
+              className={`min-h-12 py-2 px-1 sm:px-2 text-[9px] sm:text-[10px] md:text-xs leading-tight font-bold uppercase tracking-tighter md:tracking-wider rounded-xl sm:rounded-2xl transition-all duration-300 ${
                 view === item.id
                   ? 'bg-blue-600 text-white shadow-[0_0_15px_rgba(37,99,235,0.4)]'
                   : 'text-slate-500 hover:text-slate-300 hover:bg-white/5'

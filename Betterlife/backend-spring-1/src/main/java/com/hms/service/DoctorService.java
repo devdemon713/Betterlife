@@ -96,6 +96,11 @@ public class DoctorService {
                 .map(this::toDto).collect(Collectors.toList());
     }
 
+    public List<DoctorDto> getAllDoctors() {
+        return doctorRepository.findAllByOrderByIdAsc().stream()
+                .map(this::toDto).collect(Collectors.toList());
+    }
+
     public List<DoctorDto> getInactiveDoctors() {
         return doctorRepository.findByUserIsActiveFalse().stream()
                 .map(this::toDto).collect(Collectors.toList());

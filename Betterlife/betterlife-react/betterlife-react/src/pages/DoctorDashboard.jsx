@@ -25,7 +25,7 @@ export default function DoctorDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="md:col-span-2 p-8 rounded-[2.5rem] bg-gradient-to-br from-indigo-600 to-blue-700 text-white shadow-2xl shadow-indigo-900/20 relative overflow-hidden">
             <div className="relative z-10">
-              <h2 className="text-3xl font-black tracking-tight">Welcome back, Specialist</h2>
+              <h2 className="text-2xl sm:text-3xl font-black tracking-tight">Welcome back, Specialist</h2>
               <p className="text-indigo-100 text-sm mt-2 opacity-80 font-medium italic">You have active consultations waiting in the queue.</p>
             </div>
             <div className="absolute right-[-10%] top-[-20%] w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
@@ -39,12 +39,12 @@ export default function DoctorDashboard() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 p-1.5 bg-white/5 border border-white/10 rounded-[2rem] w-fit backdrop-blur-xl">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5 p-1.5 bg-white/5 border border-white/10 rounded-[2rem] w-full sm:w-fit backdrop-blur-xl">
           {tabs.map(tab => (
             <button
               key={tab.id}
               onClick={() => setView(tab.id)}
-              className={`relative px-6 py-3 rounded-[1.5rem] text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${view === tab.id ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
+              className={`relative px-4 sm:px-6 py-3 rounded-[1.5rem] text-[10px] font-black uppercase tracking-widest transition-all duration-300 ${view === tab.id ? 'text-white' : 'text-slate-500 hover:text-slate-300'}`}
             >
               <span className={`absolute inset-0 rounded-[1.5rem] ${view === tab.id ? 'bg-indigo-600 shadow-lg shadow-indigo-900/40' : ''}`}></span>
               <span className="relative z-10 flex items-center gap-2">

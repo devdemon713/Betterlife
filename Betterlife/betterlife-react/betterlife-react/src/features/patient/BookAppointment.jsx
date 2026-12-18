@@ -46,7 +46,7 @@ export default function BookAppointment() {
 
   return (
     <div className="relative min-h-[60vh] flex items-center justify-center py-10 px-4">
-      <div className="w-full max-w-md p-8 md:p-10 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-2xl shadow-2xl relative">
+      <div className="w-full max-w-md p-5 sm:p-8 md:p-10 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-2xl shadow-2xl relative">
         <div className="text-center mb-10">
           <div className="inline-block p-4 rounded-2xl bg-cyan-500/10 text-cyan-400 mb-4 shadow-inner">
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>

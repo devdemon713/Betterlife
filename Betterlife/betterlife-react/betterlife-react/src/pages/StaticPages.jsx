@@ -50,7 +50,7 @@ export function AboutPage() {
           <div className="inline-block px-4 py-1.5 mb-6 rounded-full border border-blue-500/30 bg-blue-500/10 backdrop-blur-md">
             <span className="text-blue-400 text-sm font-bold tracking-widest uppercase italic">✦ Discover Our Vision</span>
           </div>
-          <h1 className="text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
             About <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">BetterLife</span>
           </h1>
           <p className="text-lg md:text-xl max-w-3xl mx-auto text-slate-400 leading-relaxed">
@@ -59,8 +59,8 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 gap-10">
-        <div className="p-8 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-md shadow-xl">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
+        <div className="p-6 sm:p-8 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-md shadow-xl">
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
             <span className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 text-sm">01</span>
             Our Mission
@@ -68,7 +68,7 @@ export function AboutPage() {
           <p className="text-slate-400 mb-6 leading-relaxed">Our mission is to provide hospitals and clinics with a reliable, secure, and easy-to-use system that enhances efficiency and ensures better patient outcomes.</p>
           <p className="text-slate-400 leading-relaxed">BetterLife focuses on automation, role-based access, and secure data handling to ensure smooth healthcare operations in an increasingly digital world.</p>
         </div>
-        <div className="p-8 rounded-[2.5rem] bg-gradient-to-br from-blue-600/10 to-emerald-500/10 border border-white/10 backdrop-blur-md shadow-xl">
+        <div className="p-6 sm:p-8 rounded-[2.5rem] bg-gradient-to-br from-blue-600/10 to-emerald-500/10 border border-white/10 backdrop-blur-md shadow-xl">
           <h2 className="text-2xl font-bold text-white mb-6 flex items-center gap-3">
             <span className="w-8 h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-sm">02</span>
             What We Offer
@@ -88,7 +88,7 @@ export function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 px-6">
+      <section className="py-12 sm:py-20 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-black text-white mb-4">Why BetterLife?</h2>
@@ -97,7 +97,7 @@ export function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {values.map(v => (
-              <div key={v.title} className="group p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all backdrop-blur-sm shadow-xl hover:-translate-y-2">
+              <div key={v.title} className="group p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-white/20 transition-all backdrop-blur-sm shadow-xl hover:-translate-y-2">
                 <div className={`w-14 h-14 bg-white/5 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform ${v.color}`}>
                   <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={v.icon} />
@@ -132,13 +132,13 @@ export function ServicesPage() {
       <BG />
       <section className="relative pt-8 pb-12 px-6">
         <div className="max-w-7xl mx-auto text-center relative z-10">
-          <h1 className="text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
             Our <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">Services</span>
           </h1>
           <p className="text-lg max-w-3xl mx-auto text-slate-400 leading-relaxed">Everything you need to run a modern, efficient medical practice.</p>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {services.map(s => (
           <div key={s.title} className={`group p-8 rounded-3xl bg-white/5 border border-white/10 ${s.border} transition-all hover:-translate-y-2 backdrop-blur-sm shadow-xl`}>
             <div className={`w-14 h-14 ${s.bg} rounded-2xl flex items-center justify-center mb-6 ${s.color} group-hover:scale-110 transition-transform`}>
@@ -154,7 +154,7 @@ export function ServicesPage() {
 
       <section className="relative py-10 px-6 flex-shrink-0">
         <div className="max-w-5xl mx-auto">
-          <div className="p-12 md:p-20 rounded-[3rem] bg-gradient-to-br from-blue-600 to-blue-800 shadow-2xl relative overflow-hidden text-center border border-white/10">
+          <div className="p-7 sm:p-12 md:p-20 rounded-[2rem] sm:rounded-[3rem] bg-gradient-to-br from-blue-600 to-blue-800 shadow-2xl relative overflow-hidden text-center border border-white/10">
             <div className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
               <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white" />
@@ -200,15 +200,15 @@ export function ContactPage() {
       <BG />
       <section className="relative pt-8 pb-12 px-6">
         <div className="max-w-7xl mx-auto text-center relative z-10">
-          <h1 className="text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black mb-6 text-white tracking-tight">
             Get in <span className="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">Touch</span>
           </h1>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">Have questions about our ecosystem? Our specialized medical-tech support team is ready to assist you.</p>
         </div>
       </section>
-      <section className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12 items-start flex-grow">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-start flex-grow">
         <div className="space-y-6">
-          <div className="p-8 rounded-[2rem] bg-white/5 border border-white/10 backdrop-blur-md shadow-xl">
+          <div className="p-6 sm:p-8 rounded-[2rem] bg-white/5 border border-white/10 backdrop-blur-md shadow-xl">
             <h2 className="text-2xl font-bold text-white mb-4">Contact Information</h2>
             <p className="text-slate-400 mb-8 leading-relaxed">We empower healthcare providers with the tools they need to succeed.</p>
             <div className="space-y-6">
@@ -228,7 +228,7 @@ export function ContactPage() {
             </div>
           </div>
         </div>
-        <div className="p-8 rounded-[2rem] bg-white/5 border border-white/10 backdrop-blur-md shadow-xl">
+        <div className="p-6 sm:p-8 rounded-[2rem] bg-white/5 border border-white/10 backdrop-blur-md shadow-xl">
           <h2 className="text-2xl font-bold text-white mb-6">Send a Message</h2>
           <form onSubmit={submitContact} className="space-y-4">
             <input value={contact.name} onChange={event => setContact({ ...contact, name: event.target.value })} required className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition-all" placeholder="Your Name" />
@@ -248,7 +248,7 @@ export function UnauthorizedPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#0a0f1d]">
       <div className="text-center">
-        <h1 className="text-6xl font-black text-red-500 mb-4">403</h1>
+        <h1 className="text-5xl sm:text-6xl font-black text-red-500 mb-4">403</h1>
         <h2 className="text-2xl font-bold text-white mb-4">Access Denied</h2>
         <p className="text-slate-400 mb-8">You do not have permission to access this page.</p>
         <Link to="/" className="px-8 py-3 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-500 transition-all">Go Home</Link>
@@ -261,7 +261,7 @@ export function NotFoundPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#0a0f1d]">
       <div className="text-center">
-        <h1 className="text-8xl font-black text-slate-700 mb-4">404</h1>
+        <h1 className="text-6xl sm:text-8xl font-black text-slate-700 mb-4">404</h1>
         <h2 className="text-2xl font-bold text-white mb-4">Page Not Found</h2>
         <p className="text-slate-400 mb-8">The page you are looking for does not exist.</p>
         <Link to="/" className="px-8 py-3 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-500 transition-all">Return Home</Link>

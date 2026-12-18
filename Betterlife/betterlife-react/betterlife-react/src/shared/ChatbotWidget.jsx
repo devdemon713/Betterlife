@@ -57,7 +57,7 @@ export default function ChatbotWidget() {
       </button>
 
       {open && (
-        <div className="fixed bottom-24 right-6 z-50 w-[92vw] max-w-sm rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md overflow-hidden">
+        <div className="fixed bottom-24 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[92vw] max-w-sm rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md overflow-hidden">
           <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
             <div className="flex items-center gap-2">
               <div className="h-2.5 w-2.5 rounded-full bg-emerald-500"></div>

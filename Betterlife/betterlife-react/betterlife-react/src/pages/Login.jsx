@@ -39,7 +39,7 @@ export default function Login() {
         </div>
 
         <div className="relative z-10 w-full max-w-md">
-          <div className="bg-white/5 backdrop-blur-2xl border border-white/10 px-8 py-5 md:p-10 rounded-[2.5rem] shadow-2xl">
+          <div className="bg-white/5 backdrop-blur-2xl border border-white/10 px-6 py-5 sm:px-8 md:p-10 rounded-[2rem] sm:rounded-[2.5rem] shadow-2xl">
             <div className="text-center mb-8">
               <h2 className="text-3xl font-black text-white tracking-tight">Welcome Back</h2>
               <p className="text-slate-400 mt-2">Access the <span className="text-blue-400">BetterLife</span> portal</p>

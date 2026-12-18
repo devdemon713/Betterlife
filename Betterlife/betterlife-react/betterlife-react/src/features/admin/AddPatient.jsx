@@ -21,7 +21,7 @@ export default function AddPatient() {
 
   return (
     <div className="relative min-h-[70vh] flex items-center justify-center py-8 px-4">
-      <div className="w-full max-w-lg p-8 md:p-10 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-2xl shadow-2xl">
+      <div className="w-full max-w-lg p-5 sm:p-8 md:p-10 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-2xl shadow-2xl">
         <div className="text-center mb-8">
           <div className="inline-block p-3 rounded-2xl bg-emerald-500/10 text-emerald-400 mb-4">
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>

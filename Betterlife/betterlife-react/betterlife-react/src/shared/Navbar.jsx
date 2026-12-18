@@ -17,7 +17,10 @@ export default function Navbar() {
 
   const navLinks = ['Home', 'About', 'Services', 'Contact'];
 
-  const goToDashboard = () => { if (role) navigate(`/${role}`); };
+  const goToDashboard = () => {
+    if (role) navigate(`/${role}`);
+    setOpen(false);
+  };
 
   const logout = () => {
     localStorage.removeItem('token');
@@ -84,8 +87,11 @@ export default function Navbar() {
         </div>
 
         <button
+          type="button"
           className={`md:hidden w-11 h-11 flex flex-col items-center justify-center gap-1.5 rounded-xl border transition-all ${scrolled ? 'bg-white border-slate-200' : 'bg-white/10 border-white/20'}`}
           onClick={() => setOpen(v => !v)}
+          aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={open}
         >
           {[
             open ? 'translateY(8px) rotate(45deg)' : 'none',
@@ -100,13 +106,13 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="absolute top-28 left-4 right-4 md:hidden rounded-[2.5rem] bg-white/70 backdrop-blur-3xl border border-white/50 p-8 shadow-2xl shadow-blue-900/10">
+        <div className="absolute top-full mt-2 left-4 right-4 md:hidden rounded-[2rem] bg-white/90 backdrop-blur-3xl border border-white/50 p-5 sm:p-8 shadow-2xl shadow-blue-900/10">
           <div className="flex flex-col gap-4">
             {navLinks.map(item => (
               <Link
                 key={item}
                 to={item === 'Home' ? '/' : `/${item.toLowerCase()}`}
-                className="text-2xl font-black text-slate-800 hover:text-blue-600 transition-colors block"
+                className="text-xl sm:text-2xl font-black text-slate-800 hover:text-blue-600 transition-colors block"
                 onClick={() => setOpen(false)}
               >
                 {item}
@@ -122,12 +128,20 @@ export default function Navbar() {
                 Get Started
               </Link>
             ) : (
-              <button
-                onClick={logout}
-                className="w-full py-4 bg-red-50 text-red-600 rounded-2xl font-bold border border-red-100"
-              >
-                Logout Account
-              </button>
+              <div className="flex flex-col gap-3">
+                <button
+                  onClick={goToDashboard}
+                  className="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold"
+                >
+                  Dashboard
+                </button>
+                <button
+                  onClick={logout}
+                  className="w-full py-4 bg-red-50 text-red-600 rounded-2xl font-bold border border-red-100"
+                >
+                  Logout Account
+                </button>
+              </div>
             )}
           </div>
         </div>
